@@ -195,9 +195,9 @@ body {
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 /* Border --accent-ink, not --accent: painting the border the same colour as the
    fill leaves the control no edge of its own, and the gold fill measures 2.39:1
-   against the light theme's white surface where SC 1.4.11 needs 3:1. Same fix
-   and same reasoning as .tab-btn.active — --accent-ink is already the colour
-   defined to be readable on this fill. In dark the fill clears 3:1 by itself. */
+   against the light theme's white surface where SC 1.4.11 needs 3:1.
+   --accent-ink is already the colour defined to be readable on this fill.
+   In dark the fill clears 3:1 by itself. */
 .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-ink); }
 .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
 .btn-ghost { background: var(--surface-2); color: var(--text); }

@@ -45,7 +45,7 @@
     "doi": "10.1145/357172.357176",
     "catalogId": "CL19002",
     "checkedUtc": "2026-12-23",
-    "note": "Proves that with oral messages the loyal generals can agree only if more than two-thirds of them are loyal (with unforgeable signed messages, for any number of traitors), the threshold the BFT quorums exhibit reaches again through quorum overlap."
+    "note": "Proves that with oral messages the loyal generals can reach agreement if and only if more than two-thirds of them are loyal, and that with unforgeable signed messages any number of traitors can be tolerated; the BFT quorums exhibit arrives at the same one-third bound by another route, quorum overlap."
   },
   {
     "label": "Original Ouroboros proof-of-stake paper",
