@@ -1,0 +1,7 @@
+[
+  { "id": "bitcoin-script", "title": "Bitcoin Script" },
+  { "id": "bitcoin-wallet", "title": "Bitcoin Wallet" },
+  { "id": "pulse-chain", "title": "Pulse Chain" },
+  { "id": "vdf", "title": "VDF" },
+  { "id": "dkg-gate", "title": "DKG Gate" }
+]

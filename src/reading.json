@@ -1,10 +1,66 @@
 [
   {
+    "label": "Original proof-of-work chain and double-spend calculation",
+    "citation": "Satoshi Nakamoto. Bitcoin: A Peer-to-Peer Electronic Cash System. White paper, 2008; SSRN Electronic Journal, 2019.",
+    "doi": "10.2139/ssrn.3440802",
+    "catalogId": "CL10138",
+    "checkedUtc": "2026-12-23",
+    "note": "Section 4 describes the proof of work that the Mine a block exhibit shows in toy form, and section 11 computes an attacker's chance of catching up after z confirmations, the formula the Double-spend race exhibit evaluates and checks by simulation."
+  },
+  {
     "label": "SHA-2 component",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The defining SHA-256 and SHA-512 function specification for the hash component."
+  },
+  {
+    "label": "Double-spending attack on unconfirmed payments",
+    "citation": "Ghassan O. Karame, Elli Androulaki, Srdjan Capkun. Double-Spending Fast Payments in Bitcoin. ACM Conference on Computer and Communications Security (CCS), 2012, pp. 906–917.",
+    "doi": "10.1145/2382196.2382292",
+    "catalogId": "CL10251",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that, without added detection, a fast payment accepted within seconds can be double-spent with overwhelming probability and at low cost, the risk a merchant takes by not waiting for the confirmations the Double-spend race exhibit counts."
+  },
+  {
+    "label": "Selfish-mining attack",
+    "citation": "Ittay Eyal, Emin Gün Sirer. Majority Is Not Enough: Bitcoin Mining Is Vulnerable. Financial Cryptography and Data Security (FC 2014), Lecture Notes in Computer Science, Springer, 2014, pp. 436–454.",
+    "doi": "10.1007/978-3-662-45472-5_28",
+    "catalogId": "ARX-1311.0243v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces selfish mining, in which colluding miners who withhold blocks earn more than their fair share; its state machine, revenue formula and threshold are what the Selfish mining exhibit computes and simulates."
+  },
+  {
+    "label": "Double spending and selfish mining under network delay",
+    "citation": "Arthur Gervais, Ghassan O. Karame, Karl Wüst, Vasileios Glykantzis, Hubert Ritzdorf, Srdjan Capkun. On the Security and Performance of Proof of Work Blockchains. ACM Conference on Computer and Communications Security (CCS), 2016, pp. 3–16.",
+    "doi": "10.1145/2976749.2978341",
+    "catalogId": "EP2016-0555",
+    "checkedUtc": "2026-12-23",
+    "note": "Derives optimal double-spending and selfish-mining strategies once network propagation, block size, block interval and eclipse attacks are counted, the real-world constraints this lab's two races leave out."
+  },
+  {
+    "label": "Origin of the one-third Byzantine bound",
+    "citation": "Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401.",
+    "doi": "10.1145/357172.357176",
+    "catalogId": "CL19002",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that with oral messages the loyal generals can agree only if more than two-thirds of them are loyal (with unforgeable signed messages, for any number of traitors), the threshold the BFT quorums exhibit reaches again through quorum overlap."
+  },
+  {
+    "label": "Original Ouroboros proof-of-stake paper",
+    "citation": "Aggelos Kiayias, Alexander Russell, Bernardo David, Roman Oliynykov. Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 357–388.",
+    "doi": "10.1007/978-3-319-63688-7_12",
+    "catalogId": "EP2016-0889",
+    "checkedUtc": "2026-12-23",
+    "note": "The proof-of-stake protocol the Proof of stake exhibit pictures, in which each slot's leader is drawn with probability proportional to stake; the paper gives the protocol and its security proof."
+  },
+  {
+    "label": "Survey of Bitcoin and consensus research",
+    "citation": "Joseph Bonneau, Andrew Miller, Jeremy Clark, Arvind Narayanan, Joshua A. Kroll, Edward W. Felten. SoK: Research Perspectives and Challenges for Bitcoin and Cryptocurrencies. IEEE Symposium on Security and Privacy, 2015, pp. 104–121.",
+    "doi": "10.1109/SP.2015.14",
+    "catalogId": "EP2015-0261",
+    "checkedUtc": "2026-12-23",
+    "note": "A systematic survey of Bitcoin's design, the attacks found on it and the alternative consensus mechanisms and computational puzzles proposed since, a map of the research around this lab's exhibits."
   }
 ]

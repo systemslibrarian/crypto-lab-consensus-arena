@@ -17,6 +17,142 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.2139/ssrn.3440802",
+      "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+      "authors": [
+        "Satoshi Nakamoto"
+      ],
+      "year": 2019,
+      "venue": "SSRN Electronic Journal",
+      "publisher": "RELX Group (Netherlands)",
+      "catalogId": "CL10138",
+      "citation": "Satoshi Nakamoto. Bitcoin: A Peer-to-Peer Electronic Cash System. White paper, 2008; SSRN Electronic Journal, 2019.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.2139/ssrn.3440802",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title and author match the Master Catalog row CL10138, which gives no year. OpenAlex dates the SSRN posting 2019; the citation gives the white paper's 2008 date beside it.",
+      "abstractSource": "OpenAlex holds no abstract for this DOI. The note keeps to the paper's sections 4 and 11, which the lab already reproduces and pins with tests (README, claims.md)."
+    },
+    {
+      "doi": "10.1145/2382196.2382292",
+      "title": "Double-spending fast payments in bitcoin",
+      "authors": [
+        "Ghassan O. Karame",
+        "Elli Androulaki",
+        "Srđjan Čapkun"
+      ],
+      "year": 2012,
+      "venue": "ACM Conference on Computer and Communications Security (CCS 2012)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "906–917",
+      "catalogId": "CL10251",
+      "citation": "Ghassan O. Karame, Elli Androulaki, Srdjan Capkun. Double-Spending Fast Payments in Bitcoin. ACM Conference on Computer and Communications Security (CCS), 2012, pp. 906–917.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2382196.2382292",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL10251.",
+      "abstractSource": "The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1007/978-3-662-45472-5_28",
+      "title": "Majority Is Not Enough: Bitcoin Mining Is Vulnerable",
+      "authors": [
+        "Ittay Eyal",
+        "Emin Gün Sirer"
+      ],
+      "year": 2014,
+      "venue": "Financial Cryptography and Data Security (FC 2014), Lecture Notes in Computer Science",
+      "publisher": "Springer",
+      "pages": "436–454",
+      "catalogId": "ARX-1311.0243v1",
+      "citation": "Ittay Eyal, Emin Gün Sirer. Majority Is Not Enough: Bitcoin Mining Is Vulnerable. Financial Cryptography and Data Security (FC 2014), Lecture Notes in Computer Science, Springer, 2014, pp. 436–454.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-45472-5_28",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row ARX-1311.0243v1, which carries the arXiv preprint DOI 10.48550/arxiv.1311.0243 and the arXiv year 2013; the published FC 2014 chapter is cited, and OpenAlex gives 2014.",
+      "abstractSource": "OpenAlex holds no abstract for the FC 2014 chapter. Its record for the arXiv DOI resolves to the Communications of the ACM version of the same paper (10.1145/3212998, 2018), whose abstract the note follows: colluding miners earn more than their fair share."
+    },
+    {
+      "doi": "10.1145/2976749.2978341",
+      "title": "On the Security and Performance of Proof of Work Blockchains",
+      "authors": [
+        "Arthur Gervais",
+        "Ghassan O. Karame",
+        "Karl Wüst",
+        "Vasileios Glykantzis",
+        "Hubert Ritzdorf",
+        "Srđjan Čapkun"
+      ],
+      "year": 2016,
+      "venue": "ACM Conference on Computer and Communications Security (CCS 2016)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "3–16",
+      "catalogId": "EP2016-0555",
+      "citation": "Arthur Gervais, Ghassan O. Karame, Karl Wüst, Vasileios Glykantzis, Hubert Ritzdorf, Srdjan Capkun. On the Security and Performance of Proof of Work Blockchains. ACM Conference on Computer and Communications Security (CCS), 2016, pp. 3–16.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978341",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row EP2016-0555.",
+      "abstractSource": "The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1145/357172.357176",
+      "title": "The Byzantine Generals Problem",
+      "authors": [
+        "Leslie Lamport",
+        "Robert E. Shostak",
+        "Marshall C. Pease"
+      ],
+      "year": 1982,
+      "venue": "ACM Transactions on Programming Languages and Systems 4(3)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "382–401",
+      "catalogId": "CL19002",
+      "citation": "Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/357172.357176",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL19002.",
+      "abstractSource": "The note follows the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1007/978-3-319-63688-7_12",
+      "title": "Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol",
+      "authors": [
+        "Aggelos Kiayias",
+        "Alexander C. Russell",
+        "Bernardo Machado David",
+        "Roman Oliynykov"
+      ],
+      "year": 2017,
+      "venue": "Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science",
+      "publisher": "Springer",
+      "pages": "357–388",
+      "catalogId": "EP2016-0889",
+      "citation": "Aggelos Kiayias, Alexander Russell, Bernardo David, Roman Oliynykov. Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 357–388.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-63688-7_12",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row EP2016-0889. The catalog year 2016 is the ePrint year (2016/889); the CRYPTO 2017 chapter is the published version and OpenAlex gives 2017.",
+      "abstractSource": "OpenAlex holds no abstract for this DOI. The note keeps to the paper's well-known subject, stake-weighted slot-leader election, as the lab's Proof of stake exhibit already describes it."
+    },
+    {
+      "doi": "10.1109/SP.2015.14",
+      "title": "SoK: Research Perspectives and Challenges for Bitcoin and Cryptocurrencies",
+      "authors": [
+        "Joseph Bonneau",
+        "Andrew E. Miller",
+        "Jeremy Clark",
+        "Arvind Narayanan",
+        "Joshua A. Kroll",
+        "Edward W. Felten"
+      ],
+      "year": 2015,
+      "venue": "IEEE Symposium on Security and Privacy (S&P 2015)",
+      "publisher": "IEEE Computer Society",
+      "pages": "104–121",
+      "catalogId": "EP2015-0261",
+      "citation": "Joseph Bonneau, Andrew Miller, Jeremy Clark, Arvind Narayanan, Joshua A. Kroll, Edward W. Felten. SoK: Research Perspectives and Challenges for Bitcoin and Cryptocurrencies. IEEE Symposium on Security and Privacy, 2015, pp. 104–121.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.2015.14",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Year and first author match the Master Catalog row EP2015-0261; its title omits the \"SoK:\" prefix that OpenAlex gives. The cited DOI is the catalog row's.",
+      "abstractSource": "The note follows the OpenAlex abstract."
     }
   ]
 }

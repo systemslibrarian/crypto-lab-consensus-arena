@@ -66,14 +66,6 @@ npm run test:e2e:all # accessibility gate + claims suite (Playwright, builds fir
 npm run test:mutations
 ```
 
-## Related Demos
-
-- [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) — what a transaction's spending conditions look like.
-- [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) — keys and addresses.
-- [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) — threshold randomness beacons.
-- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/) — verifiable delay functions.
-- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) — distributed key generation.
-
 ## Build & Verify
 
 - **Unit tests (Vitest): 46 tests**, including:
@@ -125,8 +117,29 @@ No real network, no wallet operations (see Bitcoin Wallet), no economics beyond 
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original proof-of-work chain and double-spend calculation.** Satoshi Nakamoto. Bitcoin: A Peer-to-Peer Electronic Cash System. White paper, 2008; SSRN Electronic Journal, 2019. [doi:10.2139/ssrn.3440802](https://doi.org/10.2139/ssrn.3440802). Section 4 describes the proof of work that the Mine a block exhibit shows in toy form, and section 11 computes an attacker's chance of catching up after z confirmations, the formula the Double-spend race exhibit evaluates and checks by simulation.
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+- **Double-spending attack on unconfirmed payments.** Ghassan O. Karame, Elli Androulaki, Srdjan Capkun. Double-Spending Fast Payments in Bitcoin. ACM Conference on Computer and Communications Security (CCS), 2012, pp. 906–917. [doi:10.1145/2382196.2382292](https://doi.org/10.1145/2382196.2382292). Shows that, without added detection, a fast payment accepted within seconds can be double-spent with overwhelming probability and at low cost, the risk a merchant takes by not waiting for the confirmations the Double-spend race exhibit counts.
+- **Selfish-mining attack.** Ittay Eyal, Emin Gün Sirer. Majority Is Not Enough: Bitcoin Mining Is Vulnerable. Financial Cryptography and Data Security (FC 2014), Lecture Notes in Computer Science, Springer, 2014, pp. 436–454. [doi:10.1007/978-3-662-45472-5_28](https://doi.org/10.1007/978-3-662-45472-5_28). Introduces selfish mining, in which colluding miners who withhold blocks earn more than their fair share; its state machine, revenue formula and threshold are what the Selfish mining exhibit computes and simulates.
+- **Double spending and selfish mining under network delay.** Arthur Gervais, Ghassan O. Karame, Karl Wüst, Vasileios Glykantzis, Hubert Ritzdorf, Srdjan Capkun. On the Security and Performance of Proof of Work Blockchains. ACM Conference on Computer and Communications Security (CCS), 2016, pp. 3–16. [doi:10.1145/2976749.2978341](https://doi.org/10.1145/2976749.2978341). Derives optimal double-spending and selfish-mining strategies once network propagation, block size, block interval and eclipse attacks are counted, the real-world constraints this lab's two races leave out.
+- **Origin of the one-third Byzantine bound.** Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401. [doi:10.1145/357172.357176](https://doi.org/10.1145/357172.357176). Proves that with oral messages the loyal generals can agree only if more than two-thirds of them are loyal (with unforgeable signed messages, for any number of traitors), the threshold the BFT quorums exhibit reaches again through quorum overlap.
+- **Original Ouroboros proof-of-stake paper.** Aggelos Kiayias, Alexander Russell, Bernardo David, Roman Oliynykov. Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 357–388. [doi:10.1007/978-3-319-63688-7_12](https://doi.org/10.1007/978-3-319-63688-7_12). The proof-of-stake protocol the Proof of stake exhibit pictures, in which each slot's leader is drawn with probability proportional to stake; the paper gives the protocol and its security proof.
+- **Survey of Bitcoin and consensus research.** Joseph Bonneau, Andrew Miller, Jeremy Clark, Arvind Narayanan, Joshua A. Kroll, Edward W. Felten. SoK: Research Perspectives and Challenges for Bitcoin and Cryptocurrencies. IEEE Symposium on Security and Privacy, 2015, pp. 104–121. [doi:10.1109/SP.2015.14](https://doi.org/10.1109/SP.2015.14). A systematic survey of Bitcoin's design, the attacks found on it and the alternative consensus mechanisms and computational puzzles proposed since, a map of the research around this lab's exhibits.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/)
+- [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/)
+- [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/)
+- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
+- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

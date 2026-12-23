@@ -199,13 +199,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original proof-of-work chain and double-spend calculation.</strong> Satoshi Nakamoto. Bitcoin: A Peer-to-Peer Electronic Cash System. White paper, 2008; SSRN Electronic Journal, 2019. <a href="https://doi.org/10.2139/ssrn.3440802" target="_blank" rel="noopener noreferrer">doi:10.2139/ssrn.3440802</a>. Section 4 describes the proof of work that the Mine a block exhibit shows in toy form, and section 11 computes an attacker&#39;s chance of catching up after z confirmations, the formula the Double-spend race exhibit evaluates and checks by simulation.</li>
       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
+      <li><strong>Double-spending attack on unconfirmed payments.</strong> Ghassan O. Karame, Elli Androulaki, Srdjan Capkun. Double-Spending Fast Payments in Bitcoin. ACM Conference on Computer and Communications Security (CCS), 2012, pp. 906–917. <a href="https://doi.org/10.1145/2382196.2382292" target="_blank" rel="noopener noreferrer">doi:10.1145/2382196.2382292</a>. Shows that, without added detection, a fast payment accepted within seconds can be double-spent with overwhelming probability and at low cost, the risk a merchant takes by not waiting for the confirmations the Double-spend race exhibit counts.</li>
+      <li><strong>Selfish-mining attack.</strong> Ittay Eyal, Emin Gün Sirer. Majority Is Not Enough: Bitcoin Mining Is Vulnerable. Financial Cryptography and Data Security (FC 2014), Lecture Notes in Computer Science, Springer, 2014, pp. 436–454. <a href="https://doi.org/10.1007/978-3-662-45472-5_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-45472-5_28</a>. Introduces selfish mining, in which colluding miners who withhold blocks earn more than their fair share; its state machine, revenue formula and threshold are what the Selfish mining exhibit computes and simulates.</li>
+      <li><strong>Double spending and selfish mining under network delay.</strong> Arthur Gervais, Ghassan O. Karame, Karl Wüst, Vasileios Glykantzis, Hubert Ritzdorf, Srdjan Capkun. On the Security and Performance of Proof of Work Blockchains. ACM Conference on Computer and Communications Security (CCS), 2016, pp. 3–16. <a href="https://doi.org/10.1145/2976749.2978341" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978341</a>. Derives optimal double-spending and selfish-mining strategies once network propagation, block size, block interval and eclipse attacks are counted, the real-world constraints this lab&#39;s two races leave out.</li>
+      <li><strong>Origin of the one-third Byzantine bound.</strong> Leslie Lamport, Robert Shostak, Marshall Pease. The Byzantine Generals Problem. ACM Transactions on Programming Languages and Systems 4(3), 1982, pp. 382–401. <a href="https://doi.org/10.1145/357172.357176" target="_blank" rel="noopener noreferrer">doi:10.1145/357172.357176</a>. Proves that with oral messages the loyal generals can agree only if more than two-thirds of them are loyal (with unforgeable signed messages, for any number of traitors), the threshold the BFT quorums exhibit reaches again through quorum overlap.</li>
+      <li><strong>Original Ouroboros proof-of-stake paper.</strong> Aggelos Kiayias, Alexander Russell, Bernardo David, Roman Oliynykov. Ouroboros: A Provably Secure Proof-of-Stake Blockchain Protocol. Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science, Springer, 2017, pp. 357–388. <a href="https://doi.org/10.1007/978-3-319-63688-7_12" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-63688-7_12</a>. The proof-of-stake protocol the Proof of stake exhibit pictures, in which each slot&#39;s leader is drawn with probability proportional to stake; the paper gives the protocol and its security proof.</li>
+      <li><strong>Survey of Bitcoin and consensus research.</strong> Joseph Bonneau, Andrew Miller, Jeremy Clark, Arvind Narayanan, Joshua A. Kroll, Edward W. Felten. SoK: Research Perspectives and Challenges for Bitcoin and Cryptocurrencies. IEEE Symposium on Security and Privacy, 2015, pp. 104–121. <a href="https://doi.org/10.1109/SP.2015.14" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2015.14</a>. A systematic survey of Bitcoin&#39;s design, the attacks found on it and the alternative consensus mechanisms and computational puzzles proposed since, a map of the research around this lab&#39;s exhibits.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bitcoin-script/">Bitcoin Script</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/">Bitcoin Wallet</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pulse-chain/">Pulse Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vdf/">VDF</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/">DKG Gate</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
         <p class="footer-links">
