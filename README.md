@@ -30,6 +30,7 @@ Security model: each exhibit states its own threat model on the page (attacker, 
 4. **Selfish mining** — threshold and revenue for α and γ, a chart of revenue against α for γ = 0, ½ and 1 (with its values as a table), and a 2 000 000-event simulation with a batch-means interval.
 5. **BFT quorums** — n, f and Q; the worst-case placement of faulty nodes; for an unsafe choice, a named protocol and the message schedule that splits it.
 6. **Proof of stake & sources** — one panel on Ouroboros, the non-goals and the sources.
+7. **Challenge** — a Python program that predicts how often an attacker catches up; see [below](#challenge-does-the-attacker-catch-up).
 
 ## When to Use It
 
@@ -44,6 +45,29 @@ Security model: each exhibit states its own threat model on the page (attacker, 
 https://systemslibrarian.github.io/crypto-lab-consensus-arena/
 
 Mine a block, rewrite it, run the double-spend race against a 10% and a 51% attacker, find the selfish-mining threshold, and split an undersized BFT quorum.
+
+## Challenge: Does the Attacker Catch Up?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-consensus-arena/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| six attackers, each with a share of the hash power and the number of confirmations that the merchant waits for | a list of six numbers from 0 to 1: how often each attacker takes the payment back |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays 10,000 races for each attacker with the simulation of the double-spend exhibit. A prediction is right when it lies inside the Wilson interval around the measured rate, five standard deviations wide to each side.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It adds up the cases for the blocks that the attacker finds during the wait, as section 11 of the Bitcoin paper does, and returns 1 for the majority. |
+| The starter, which says that no attacker ever succeeds | none | Every attacker in the game succeeds at least now and then, and one of them has the majority. |
+| A program that forgets the blocks found during the wait, (q/p)^z | none | This is far too low for every attacker with a minority. |
+| The best guess with one number for all minorities | about 1 in 100,000 | One number fits at most a tenth of the possible attackers. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula almost never loses by bad luck: a true chance falls outside the interval about once in a million attackers.
+
+The rules of the game are in `src/challenge/catch-up.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `consensus-arena-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -68,7 +92,7 @@ npm run test:mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 46 tests**, including:
+- **Unit tests of the exhibits (Vitest): 46 tests**, including:
   - Source KATs: the §11 tables of the Bitcoin paper (q = 0.1, z = 0…10; q = 0.3, z = 0…50 in steps of 5) to 7 decimals, and its "P < 0.1%" table (q = 0.10 → 5 … 0.30 → 24 … 0.45 → 340).
   - An independent route for §11: the sum before the paper's rearrangement, written separately.
   - Proof of work: nonce 11506 at 12 bits (hash `0000930938fc…ec531`) and 143369 at 20 bits, re-derived with node:crypto, with every earlier nonce checked to fail.
@@ -78,7 +102,17 @@ npm run test:mutations
 - **Claims suite (Playwright): 12 tests** — what the page prints, checked against the paper's tables or re-derived in the test (SHA-256 by node:crypto, §11 unrearranged, equation 8 typed from the paper, the schedule's vote counts), plus two retirement tests and the negative claim in its fixture (§4.1d).
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
 - **Mutation ledger: 16 of 16 killed** — the four the brief names (λ = z·p/q; hash above the target accepted; no publish on a tie; Q = 2f), the two §4.1d bites, two retirement mutations, six more in the mathematics and encodings, one on the shipped RNG and one proving the accessibility gate bites. Run by `scripts/mutate.mjs`, which counts a kill only if the owning test passed unmutated, the patch applied, the bundle hash moved and the build succeeded; its record is `mutations/observed.json`.
+- **Challenge:** see the list below.
 - **Accessibility gate:** axe-core WCAG 2.1 A/AA plus arithmetic contrast, non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state at desktop and phone width. Zero violations. Copied from crypto-lab-schnorr-forge and rewritten for this lab.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
+The size budget counts the Challenge apart: 35 kB of JavaScript for the lab itself, as before, and an own limit for the shared student workspace, which loads after the first panel. Pyodide loads only after the first run.
 
 ## Claim-to-evidence table
 

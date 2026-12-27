@@ -6,7 +6,7 @@ import { renderSelfishPanel } from './ui/selfishPanel';
 import { renderQuorumPanel } from './ui/quorumPanel';
 import { renderStakePanel } from './ui/stakePanel';
 
-type PanelKey = 'intro' | 'mine' | 'race' | 'selfish' | 'quorum' | 'stake';
+type PanelKey = 'intro' | 'mine' | 'race' | 'selfish' | 'quorum' | 'stake' | 'challenge';
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   intro: renderIntroPanel,
@@ -15,6 +15,7 @@ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   selfish: renderSelfishPanel,
   quorum: renderQuorumPanel,
   stake: renderStakePanel,
+  challenge: () => {}, // filled below, by its own part of the bundle
 };
 const rendered = new Set<PanelKey>();
 
@@ -67,3 +68,9 @@ function wireTabs(): void {
 
 wireTabs();
 selectTab('intro');
+
+// The Challenge brings the shared student workspace, which is larger than the rest of the lab, so it
+// is loaded after the first panel. A link to #challenge and an old #share= link open its tab.
+void import('./student-challenge').then(({ mountConsensusArenaChallenge }) =>
+  mountConsensusArenaChallenge(document.getElementById('challenge')!, () => selectTab('challenge')),
+);

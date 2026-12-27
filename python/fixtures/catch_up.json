@@ -1,0 +1,13 @@
+{
+ "about": "Chances from the tables in section 11 of the Bitcoin paper, and three worked out by hand. The page and the kit both have to reproduce them.",
+ "attackers": [
+  {"attacker_share": 0.1, "confirmations": 1, "chance": 0.2045873, "why": "Bitcoin paper, table for q = 0.1."},
+  {"attacker_share": 0.1, "confirmations": 2, "chance": 0.0509779, "why": "Bitcoin paper, table for q = 0.1."},
+  {"attacker_share": 0.1, "confirmations": 6, "chance": 0.0002428, "why": "Bitcoin paper, table for q = 0.1: the usual six confirmations."},
+  {"attacker_share": 0.3, "confirmations": 5, "chance": 0.1773523, "why": "Bitcoin paper, table for q = 0.3."},
+  {"attacker_share": 0.3, "confirmations": 10, "chance": 0.0416605, "why": "Bitcoin paper, table for q = 0.3."},
+  {"attacker_share": 0.2, "confirmations": 1, "chance": 0.4158994, "why": "By hand: only k = 0 can fail, with 1 - 1/4. So 1 - exp(-1/4) x 3/4."},
+  {"attacker_share": 0.4, "confirmations": 1, "chance": 0.8288610, "why": "By hand: only k = 0 can fail, with 1 - 2/3. So 1 - exp(-2/3) x 1/3."},
+  {"attacker_share": 0.6, "confirmations": 6, "chance": 1, "why": "A majority always catches up."}
+ ]
+}
