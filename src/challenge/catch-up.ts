@@ -91,7 +91,7 @@ export function race({ attacker_share: q, confirmations: z }: Attacker): Outcome
   const rate = wins / RACES;
   const { lo, hi } = interval(rate);
   const end = q > 0.5
-    ? 'With more than half of the hash power, waiting does not help.'
+    ? 'With more than half of the hash power, waiting does not help. This result is certain, so the lab counted the races without playing them.'
     : `Predictions from ${lo.toFixed(4)} to ${hi.toFixed(4)} fit this result.`;
   return {
     answer: rate,

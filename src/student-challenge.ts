@@ -26,7 +26,7 @@ export function mountConsensusArenaChallenge(panel: HTMLElement, reveal: () => v
       card: {
         construction:
           'Call the attacker’s share q, the honest share p = 1 - q, and the confirmations z. While the honest chain finds z blocks, the attacker finds k blocks. As in the Bitcoin paper, k is a Poisson number with the mean z x q / p. The chance of a value k is exp(-mean) x mean^k / k!.',
-        game: 'After the wait, each new block belongs to the attacker with the chance q. The attacker wins as soon as the secret chain is as long as the public one. The lab plays 10000 races and draws an interval of 5 standard deviations around the measured rate. Your prediction is right when it lies inside.',
+        game: 'After the wait, each new block belongs to the attacker with the chance q. The attacker wins as soon as the secret chain is as long as the public one. The lab plays 10000 races and draws an interval of 5 standard deviations around the measured rate. When a result is certain, the lab counts the 10000 races without playing them. Your prediction is right when it lies inside.',
         budget: 'Reading the facts is free, and you may do it up to 8 times. You get one list of answers per game.',
         predict:
           'An attacker with less than half of the hash power is d blocks behind. The chance of ever catching up is q / p, multiplied by itself d times. Before you run anything, say why it is wrong to use d = z.',
