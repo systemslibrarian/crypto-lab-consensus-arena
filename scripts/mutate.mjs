@@ -21,6 +21,7 @@ import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 
 // Both runners treat the name as a REGULAR EXPRESSION. An unescaped "[00]" in a
 // test name once matched nothing, ran zero tests and passed — the §4.1e hazard —
@@ -84,8 +85,8 @@ export const MUTATIONS = [
   {
     id: 'M08', what: 'changing q no longer retires the simulation',
     file: 'src/ui/racePanel.ts',
-    anchor: '    retireSim();\n    compute();',
-    replace: '    compute();',
+    anchor: "  for (const el of [qIn, zIn]) el.addEventListener('input', () => {\n    retireSim();\n",
+    replace: "  for (const el of [qIn, zIn]) el.addEventListener('input', () => {\n",
     owner: CLAIM('changing q retires the simulation'),
   },
   {
@@ -146,11 +147,13 @@ export const MUTATIONS = [
   },
 ];
 
+// Vitest colours its summary even through a pipe, and the colour codes sit between
+// "Tests" and the count. Strip them here, before anything parses the output.
 const sh = (cmd) => {
   try {
-    return { ok: true, out: execSync(cmd, { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, CI: '1' }, maxBuffer: 64 << 20 }) };
+    return { ok: true, out: stripVTControlCharacters(execSync(cmd, { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, CI: '1' }, maxBuffer: 64 << 20 })) };
   } catch (e) {
-    return { ok: false, out: `${e.stdout ?? ''}${e.stderr ?? ''}` };
+    return { ok: false, out: stripVTControlCharacters(`${e.stdout ?? ''}${e.stderr ?? ''}`) };
   }
 };
 const bundleHash = () => {

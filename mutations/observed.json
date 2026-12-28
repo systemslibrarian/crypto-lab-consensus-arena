@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-11-23T15:34:05.380Z",
-  "baselineBundle": "02fce6025eea468fa2b2da98d8ea3091",
+  "ranAt": "2026-12-28T01:25:33.702Z",
+  "baselineBundle": "39c9affa8ca3ced733d1cfd641fa6edf",
   "restoredBundleMatches": true,
   "killed": 16,
   "total": 16,
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:159:3 › displayed claims › the negative claim: six confirmations are reversible by a majority, and selfish mining pays before 50% (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:161:3 › displayed claims › the negative claim: six confirmations are reversible by a majority, and selfish mining pays before 50% (5.3s)"
     },
     {
       "id": "M06",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:159:3 › displayed claims › the negative claim: six confirmations are reversible by a majority, and selfish mining pays before 50% (619ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:161:3 › displayed claims › the negative claim: six confirmations are reversible by a majority, and selfish mining pays before 50% (265ms)"
     },
     {
       "id": "M07",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:70:3 › displayed claims › editing the block text retires the mined result, and the page says it did (5.9s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:70:3 › displayed claims › editing the block text retires the mined result, and the page says it did (5.4s)"
     },
     {
       "id": "M08",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › changing q retires the simulation, and the page says it did (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › changing q retires the simulation, and the page says it did (5.4s)"
     },
     {
       "id": "M09",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:27:3 › no WCAG A/AA violations in dark theme (1.9s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:27:3 › no WCAG A/AA violations in dark theme (599ms)"
     }
   ]
 }
