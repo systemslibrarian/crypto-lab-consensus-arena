@@ -184,7 +184,7 @@ export function renderRacePanel(root: HTMLElement): void {
     h(
       'p',
       { class: 'help' },
-      'Each trial draws the attacker\'s progress from the Poisson distribution, then plays the catch-up walk block by block: +1 for the attacker with probability q, −1 otherwise. At a deficit of 200 or more it samples the remaining catch-up chance directly. That is the model §11 computes, so the two should agree up to sampling error. Randomness: crypto.getRandomValues.',
+      'Each trial draws the attacker\'s progress from the Poisson distribution, then plays the catch-up walk block by block: +1 for the attacker with probability q, −1 otherwise. At a deficit of 200 or more it samples the remaining catch-up chance directly. For q of 0.5 or more, catching up is certain, so every trial counts as a success without being played. That is the model §11 computes, so the two should agree up to sampling error. Randomness: crypto.getRandomValues.',
     ),
     h('div', { class: 'controls' }, control('race-n', 'Trials', selectWrap(nSel))),
     h('div', { class: 'action-row spaced' }, sim, ' ', cancel),

@@ -54,7 +54,7 @@ The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-consensus-ar
 | --- | --- |
 | six attackers, each with a share of the hash power and the number of confirmations that the merchant waits for | a list of six numbers from 0 to 1: how often each attacker takes the payment back |
 
-A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays 10,000 races for each attacker with the simulation of the double-spend exhibit. A prediction is right when it lies inside the Wilson interval around the measured rate, five standard deviations wide to each side.
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays 10,000 races for each attacker with the simulation of the double-spend exhibit. For the attacker with the majority the result is certain, so all 10,000 races count as won without being played. A prediction is right when it lies inside the Wilson interval around the measured rate, five standard deviations wide to each side.
 
 | Program | Predicted wins | Why |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ npm run test:mutations
 
 ## Build & Verify
 
-- **Unit tests of the exhibits (Vitest): 46 tests**, including:
+- **Unit tests of the exhibits (Vitest): 48 tests**, including:
   - Source KATs: the §11 tables of the Bitcoin paper (q = 0.1, z = 0…10; q = 0.3, z = 0…50 in steps of 5) to 7 decimals, and its "P < 0.1%" table (q = 0.10 → 5 … 0.30 → 24 … 0.45 → 340).
   - An independent route for §11: the sum before the paper's rearrangement, written separately.
   - Proof of work: nonce 11506 at 12 bits (hash `0000930938fc…ec531`) and 143369 at 20 bits, re-derived with node:crypto, with every earlier nonce checked to fail.

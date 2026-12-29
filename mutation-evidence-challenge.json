@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-27T23:56:03.005Z",
+  "recordedAt": "2026-12-28T16:06:52.676Z",
   "testFile": "src/challenge",
-  "sourceSha256": "5cb763246857b7f3d1531296c06c7982266b5608d0d6eb898d40b3307c26b157",
-  "baselineArtifactSha256": "cea0a1bc5505090e89874b097db60efeaf23f6a55eb1f9afac26a63e3a50af83",
-  "restoredArtifactSha256": "cea0a1bc5505090e89874b097db60efeaf23f6a55eb1f9afac26a63e3a50af83",
+  "sourceSha256": "721e1059f801945850a58085cb27b76c97dea00f47e5983a011e4c7cdc9eff3e",
+  "baselineArtifactSha256": "2d9ef3903833929a24ec9f25e5cdc36332a1a91ccbd4724b80cd23afc3d41309",
+  "restoredArtifactSha256": "2d9ef3903833929a24ec9f25e5cdc36332a1a91ccbd4724b80cd23afc3d41309",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "b0f4f5cfc75c18d993f85319297e59b5478f5470dbcedf613b37671627801680",
+      "artifactSha256": "22895df7c5a0c8493d15c8f93f1dced82297cb11e8f8542f7a06ed50cd95693f",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/catch-up.ts",
-      "artifactSha256": "ba7ca23f72d46ed93f48627c8ad9e236fd73ed07c54a5c38f25fff8bbdfff6fb",
+      "artifactSha256": "c89c48fc8e03b3feea9448eee69aeec362cd3aff0450a87be7a9b98b533ebb1e",
       "failedTest": "accepts exactly the predictions that fit the measured rate, and refuses other items"
     },
     {
       "name": "the attacker's share is counted as the honest share",
       "file": "src/challenge/catch-up.ts",
-      "artifactSha256": "80cec76172e033eb65ae38d2e3c190ca5305460f7b9a5b8106d4df2c014aefbc",
+      "artifactSha256": "ccbf340c42133444edc43dfc5ecac12ef47e95e13cddc91ed06d8dae1f11accd",
       "failedTest": "measures every chance of the paper and of the hand calculation, race by race"
     },
     {
       "name": "the merchant waits for one block less",
       "file": "src/challenge/catch-up.ts",
-      "artifactSha256": "a2385b5957e61a8f7d8ecea4a60fd56ee54efa976eddbb15ca4985293f942dd9",
+      "artifactSha256": "9fed9441d92ff05b1b1e2bb4989115600ca354c6c7e8517c922c0e9917d237d3",
       "failedTest": "measures every chance of the paper and of the hand calculation, race by race"
     },
     {
       "name": "the rate counts the races that the attacker lost",
       "file": "src/challenge/catch-up.ts",
-      "artifactSha256": "735b4241b7b46faf3c0bce560caa6062a3b51f3cf9d1af3968774cdd6fa455f3",
+      "artifactSha256": "c64571be1c8ccbe4864b9ceabaf0a98bfe1a3ff404e2d6509f2b18bd529ed1df",
       "failedTest": "measures every chance of the paper and of the hand calculation, race by race"
     }
   ],
